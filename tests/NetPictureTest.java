@@ -1,4 +1,4 @@
-package io.freemytv;
+package tech.mororo.tv;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;

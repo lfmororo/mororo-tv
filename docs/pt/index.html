@@ -268,7 +268,7 @@
             <li><b>No computador:</b> baixe o <em>FreeMyTV.apk</em> da <a href="https://github.com/simbasjungles/free-my-tv/releases/latest" rel="noopener">última versão</a> e instale com o adb (no Mac, <em>brew install android-platform-tools</em>):
               <div class="code"><code>adb connect 192.168.1.50:5555 &amp;&amp; adb install -r FreeMyTV.apk</code><button class="copy-btn" type="button" aria-label="Copiar comando">Copiar</button></div>
               No Android 14, se o Play Protect segurar, escolha <em>Mais detalhes</em> → <em>Instalar assim mesmo</em>. Nas TVs TCL, libere também o funcionamento em segundo plano (a TCL bloqueia por padrão):
-              <div class="code"><code>adb shell &quot;appops set io.freemytv AUTO_START allow || appops set io.freemytv APP_AUTO_START allow&quot;</code><button class="copy-btn" type="button" aria-label="Copiar comando">Copiar</button></div>
+              <div class="code"><code>adb shell &quot;appops set tech.mororo.tv AUTO_START allow || appops set tech.mororo.tv APP_AUTO_START allow&quot;</code><button class="copy-btn" type="button" aria-label="Copiar comando">Copiar</button></div>
             </li>
             <li><b>Na TV:</b> abra <em>Free My TV</em> → <em>Início</em> → <em>Free My TV</em> e, quando a TV perguntar <em>Permitir a depuração USB?</em>, marque <em>Sempre permitir</em> e aceite.</li>
             <li><b>Os destaques:</b> <em>Ajustes do Início</em> → <em>Chave do TMDB</em> mostra um QR code: escaneie com o celular e cole a sua <a href="https://www.themoviedb.org/settings/api" rel="noopener">chave grátis do TMDB</a>. A cidade vem do fuso da TV, e as versões novas se instalam em <em>Ajustes do Início</em> → <em>Atualizações</em>.</li>
@@ -287,7 +287,7 @@
             <li><b>Instalar:</b>
               <div class="code"><code>adb connect 192.168.1.50:5555 &amp;&amp; adb install -r FreeMyTV.apk</code><button class="copy-btn" type="button" aria-label="Copiar comando">Copiar</button></div>
               Nas TVs TCL, libere também o funcionamento em segundo plano (a TCL bloqueia por padrão):
-              <div class="code"><code>adb shell &quot;appops set io.freemytv AUTO_START allow || appops set io.freemytv APP_AUTO_START allow&quot;</code><button class="copy-btn" type="button" aria-label="Copiar comando">Copiar</button></div>
+              <div class="code"><code>adb shell &quot;appops set tech.mororo.tv AUTO_START allow || appops set tech.mororo.tv APP_AUTO_START allow&quot;</code><button class="copy-btn" type="button" aria-label="Copiar comando">Copiar</button></div>
             </li>
             <li><b>Na TV:</b> abra <em>Free My TV</em> → <em>Início</em> → <em>Free My TV</em>.</li>
           </ol>

@@ -274,7 +274,7 @@
             <li><b>On your computer:</b> download <em>FreeMyTV.apk</em> from the <a href="https://github.com/simbasjungles/free-my-tv/releases/latest" rel="noopener">latest release</a> and install it with adb (on a Mac, <em>brew install android-platform-tools</em>):
               <div class="code"><code>adb connect 192.168.1.50:5555 &amp;&amp; adb install -r FreeMyTV.apk</code><button class="copy-btn" type="button" aria-label="Copy command">Copy</button></div>
               On Android 14, if Play Protect holds it, choose <em>More details</em> → <em>Install anyway</em>. On TCL TVs, also let it run in the background (TCL blocks it by default):
-              <div class="code"><code>adb shell &quot;appops set io.freemytv AUTO_START allow || appops set io.freemytv APP_AUTO_START allow&quot;</code><button class="copy-btn" type="button" aria-label="Copy command">Copy</button></div>
+              <div class="code"><code>adb shell &quot;appops set tech.mororo.tv AUTO_START allow || appops set tech.mororo.tv APP_AUTO_START allow&quot;</code><button class="copy-btn" type="button" aria-label="Copy command">Copy</button></div>
             </li>
             <li><b>On the TV:</b> open <em>Free My TV</em> → <em>Home Screen</em> → <em>Free My TV</em>, and when the TV asks <em>Allow USB debugging?</em>, tick <em>Always allow</em> and accept.</li>
             <li><b>The picks:</b> <em>Home Settings</em> → <em>TMDB key</em> shows a QR code: scan it with your phone and paste your <a href="https://www.themoviedb.org/settings/api" rel="noopener">free TMDB key</a>. Your city comes from the TV's time zone, and new versions install from <em>Home Settings</em> → <em>Updates</em>.</li>
@@ -293,7 +293,7 @@
             <li><b>Install:</b>
               <div class="code"><code>adb connect 192.168.1.50:5555 &amp;&amp; adb install -r FreeMyTV.apk</code><button class="copy-btn" type="button" aria-label="Copy command">Copy</button></div>
               On TCL TVs, also let it run in the background (TCL blocks it by default):
-              <div class="code"><code>adb shell &quot;appops set io.freemytv AUTO_START allow || appops set io.freemytv APP_AUTO_START allow&quot;</code><button class="copy-btn" type="button" aria-label="Copy command">Copy</button></div>
+              <div class="code"><code>adb shell &quot;appops set tech.mororo.tv AUTO_START allow || appops set tech.mororo.tv APP_AUTO_START allow&quot;</code><button class="copy-btn" type="button" aria-label="Copy command">Copy</button></div>
             </li>
             <li><b>On the TV:</b> open <em>Free My TV</em> → <em>Home Screen</em> → <em>Free My TV</em>.</li>
           </ol>

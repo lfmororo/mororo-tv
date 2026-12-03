@@ -67,7 +67,7 @@ before you do it, and let them do the taps on the TV.
    *Risky app blocked*, "built for an older version of Android", since targetSdk is 33): they choose *More details* →
    *Install anyway* (updates don't ask again). Always through adb: an APK opened on the TV (a file manager, a browser)
    can get *App blocked to protect your device*, with no way past it, where Play Protect blocks sideloaded apps with an
-   accessibility service or a notification listener (#378). On TCL, also `adb shell "appops set io.freemytv AUTO_START allow || appops set io.freemytv APP_AUTO_START allow"`
+   accessibility service or a notification listener (#378). On TCL, also `adb shell "appops set tech.mororo.tv AUTO_START allow || appops set tech.mororo.tv APP_AUTO_START allow"`
    (some firmware calls the operation `APP_AUTO_START`; this tries both):
    TCL's `TclAppBoot` blocks background jobs by default, so the switch (and the watchdog) never run. The log shows
    `forbid bind service ... ModeJob`. An uninstall takes the permission back (moving from their own build to the
@@ -79,7 +79,7 @@ before you do it, and let them do the taps on the TV.
    has a second, separate background killer, `TGuard` (`com.tcl.guard`), which kills the app's processes about a second
    after any other app comes to the front. The switch's benchmark opens the original home screen a few times (that's
    the launcher flashing by during "Measuring…"), so TGuard can kill `ModeJob` there (log: `TGuardMemoryManagerKillHandler
-   ... tguard-kill`, then `Scheduling restart of crashed service io.freemytv/.ModeJob`). The JobScheduler runs the job
+   ... tguard-kill`, then `Scheduling restart of crashed service tech.mororo.tv/.ModeJob`). The JobScheduler runs the job
    again by itself within a minute or two, and a benchmark that fails only logs now (it used to read as "Couldn't turn on
    Free My TV: Read timed out", #277). Tell them: if the settings screen closes on the stock launcher, wait a minute or two, then press
    Home; Free My TV opening confirms the switch. No `adb`/`appops` setting turns TGuard off (its content providers aren't
@@ -388,7 +388,7 @@ entries; its system pieces are in `PROTECTED`. USB debugging opens ADB on 5555 t
   `.lan`, `.home.arpa`, a one-word name) and lists its host in the generated `network_security_config.xml`, the one
   place cleartext is allowed. A new feature that talks to a server on the user's network goes through it too.
 - Keys that open the user's own servers (the Immich key) stay out of the APK, which any app on the TV can read:
-  `tools/send_key.py` writes one over adb to `Secrets` (`content://io.freemytv.secrets/<name>`, only adb's shell may,
+  `tools/send_key.py` writes one over adb to `Secrets` (`content://tech.mororo.tv.secrets/<name>`, only adb's shell may,
   only the names in `Secrets.NAMES`) into the app's private files, and `Secrets.get` reads it. `content query`
   answers present and when, never the value, so the tool can tell it arrived; adb's `content write` needs
   Android 9. A new feature with such a
@@ -683,7 +683,7 @@ entries; its system pieces are in `PROTECTED`. USB debugging opens ADB on 5555 t
   `web/tv.js` is the TV's side: on LG, Luna (`listLaunchPoints`, `launch`, the inputs; where webOS 6 and newer deny `listLaunchPoints`
   to Developer Mode apps, the list comes from the TV's remote control API on `ws://127.0.0.1:3000` once the TV has
   allowed it (it asks once; a "no" isn't asked again; firmware that gives the page its own origin,
-  `file://io.freemytv-webos`, gets 1008 "invalid origin" there, and the call goes through `webos/service`, a JS
+  `file://tech.mororo.tv-webos`, gets 1008 "invalid origin" there, and the call goes through `webos/service`, a JS
   service in the package whose handshake says `file://`; webOS 22 with 2026 firmware tested), and until then from
   `getAppLoadStatus` over a list of known app ids, which shows the logo bundled in `web/icons/` where there is one, otherwise the name on the brand's color);
   on Samsung, `tizen.application` (`getAppsInfo`, `launch`), the `VIDEOSOURCE` property and

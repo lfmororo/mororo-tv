@@ -9,14 +9,14 @@
   },
   "packages": [
     {
-      "id": "io.freemytv",
+      "id": "tech.mororo.tv",
       "title": "Free My TV",
       "iconUri": "https://freemytv.io/assets/icon-512.png",
       "shortDescription": "A fast, ad-free home screen: your apps on a glass shelf, the weather and prices, day and night.",
       "pool": "main",
       "fullDescriptionUrl": "full_description.html",
       "manifest": {
-        "id": "io.freemytv",
+        "id": "tech.mororo.tv",
         "version": "1.5.0",
         "type": "web",
         "title": "Free My TV",
